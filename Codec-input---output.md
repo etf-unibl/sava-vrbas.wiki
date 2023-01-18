@@ -30,7 +30,7 @@
 
 <p align="justify">Before we continue analyzing Codec input and output, it's good to mention some differences between audio signals that can be brought to our Wolfson WM8731 audio CODEC, more precisely  MIC-In and Line-In. There's something called line level, and by that we think of specified strength of an audio signal used to transmit analog sound between audio components. As opposed to line level, there are weaker audio signals, such as those from microphones and stronger signals, such as those used to drive headphones and loudspeakers. A line input level signal typically has a voltage ranging from 0.3 to 2 Volts, while microphone input level signal is more often in the range from 5 to 50 mV. Line level input and mic input cannot be used interchangeably, because in order to bring up mic level signals to line level, there must be used a preamp  or a mixer to boost microphone input level.
 
-Output of CODEC  represents Digital Audio Interface or a connection to FPGA chip. As the table of pin assignments below shows and describes, data transmission can  be  performed from CODEC to FPGA, but also from FPGA to CODEC. 
+<p align="justify">Output of CODEC  represents Digital Audio Interface or a connection to FPGA chip. As the table of pin assignments below shows and describes, data transmission can  be  performed from CODEC to FPGA, but also from FPGA to CODEC. 
 
 <br />
 <br />
