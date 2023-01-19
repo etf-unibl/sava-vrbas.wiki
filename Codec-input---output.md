@@ -12,14 +12,14 @@
 # ARCHITECTURE OVERVIEW
 ###  Schematic Overview
 
-<p align="justify"> Briefly about the inputs to CODEC - as we can see on this Schematic Diagram, this chip supports microphone-in, line-in, and line-out ports (in following picture marked as jacks J1, J2 and J3), with adjustable sample rate from 8 kHz to 96 kHz. The WM8731 is controlled via serial I2C bus, which is connected to Cyclone V SoC FPGA through an I2C multiplexer. More about I2C protocol is discussed in another Wiki page. 
+<p align="justify"> Briefly about the inputs to CODEC - as we can see on this Schematic Diagram, this chip supports microphone-in and line-in ports (to on-board ADC) and line-out ports (or headphone outputs from on-board DAC), in following picture marked as jacks J1, J2 and J3, respectively. With adjustable sample rate from 8 kHz to 96 kHz, the WM8731 is controlled via serial I2C bus, which is connected to Cyclone V SoC FPGA through an I2C multiplexer. More about I2C protocol specification  is discussed in another Wiki page. 
 
 <br />
 <p align="center">
 <img width="614x727"  src="https://user-images.githubusercontent.com/116280871/213311255-d9592baf-5dde-41e5-bc4a-26f5258e1700.png"
 >
 
-<p align="justify">In order to specify  source input in our project there's a set of 10 slide switches on DE1-SoC we should include. In the picture below, SW0 is used to specify the recording source to be Line-in or MIC-In. When in DOWN-position, audio is from MIC-In, otherwise Line-in. Other switches're used to specify the recording sample rate such as 8K, 32K, 44.1K, 48K and 96K.
+<p align="justify">In order to specify  source input in our project there's a set of 10 slide switches on DE1-SoC we should keep in mind. In the picture below, from right to left, switch SW0 is being used to specify the recording source to be Line-in or MIC-In. When in DOWN-position, audio is from MIC-In, otherwise Line-in. Other switches're used to specify the recording sample rate such as 8K, 32K, 44.1K, 48K and 96K. 
 
 <br />
 <br />
