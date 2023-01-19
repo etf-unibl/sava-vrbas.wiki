@@ -3,6 +3,7 @@ Parametrization is done using 2-wire serial control mode(I2C).
 The WM8731/L supports a 2-wire MPU serial interface. The device operates as a slave device only.
 The WM8731/L has one of two slave addresses that are selected by setting the state of pin 15,
 (CSB).
+
 ![image](https://user-images.githubusercontent.com/91777560/213535431-c0109468-6a65-4949-a3ea-53b3fa90f349.png)
 
 
