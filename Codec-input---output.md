@@ -19,7 +19,7 @@
 <img width="614x727"  src="https://user-images.githubusercontent.com/116280871/213311255-d9592baf-5dde-41e5-bc4a-26f5258e1700.png"
 >
 
-<p align="justify">In order to specify  source input in our project there's a set of 10 slide switches on DE1-SoC we should keep in mind. In the picture below, from right to left, switch SW0 is being used to specify the recording source to be Line-in or MIC-In. When in DOWN-position, audio is from MIC-In, otherwise Line-in. Other switches're used to specify the recording sample rate such as 8K, 32K, 44.1K, 48K and 96K. 
+<p align="justify">In order to specify  source input in our project there's a set of 10 slide switches on DE1-SoC we should keep in mind (from left to right, those switches're named as SW10-SW0). In the picture below, switch SW0 is being used to specify the recording source to be Line-in or MIC-In. When in DOWN-position, audio is from MIC-In, otherwise Line-in. Other switches're used to specify the recording sample rate such as 8K, 32K, 44.1K, 48K and 96K (SW3, SW4, SW5).
 
 <br />
 <br />
