@@ -12,7 +12,7 @@
 # ARCHITECTURE OVERVIEW
 ###  Schematic Overview
 
-<p align="justify"> Briefly about the inputs to CODEC - as we can see on this Schematic Diagram, this chip supports microphone-in, line-in, and line-out ports (in following picture marked as jacks J1, J2 and J3), with adjustable sample rate from 8 kHz to 96 kHz. The WM8731 is controlled via serial I2C bus, which is connected to Cyclone V SoC FPGA through an I2C multiplexer. More about I2C protocol is discussed in previous Wiki page. 
+<p align="justify"> Briefly about the inputs to CODEC - as we can see on this Schematic Diagram, this chip supports microphone-in, line-in, and line-out ports (in following picture marked as jacks J1, J2 and J3), with adjustable sample rate from 8 kHz to 96 kHz. The WM8731 is controlled via serial I2C bus, which is connected to Cyclone V SoC FPGA through an I2C multiplexer. More about I2C protocol is discussed in another Wiki page. 
 
 <br />
 <p align="center">
