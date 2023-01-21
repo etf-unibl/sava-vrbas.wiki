@@ -15,6 +15,13 @@ bit, this should be set to ‘1’ (Default).
 4. The last write of the sequence should be setting **OUTPD** to ‘0’ (active) in register
 0Ch, enabling the DAC signal path, free of any significant power-up noise. 
 
+# LOOPBACK
+For example we will setup codec for loop back. Audio data path is shown bellow.
+
+![image](https://user-images.githubusercontent.com/91777560/213865264-03e2c15e-e10e-45e1-84d7-9de32c10660a.png)
+
+In this example we need to enable **MIC BOOST**, also set amplification in **SIDETONE** register, field **SIDEATT**. In this field default value is **00**. We will keep that value, it means **-6dB**. After that we need to enable microphone path.
+
 ## SETTING UP ALL REQUIRED BITS
 First we need to set all required bits in the Power Down register (0Ch) to ‘0’; EXCEPT the **OUTPD** bit, this should be set to ‘1’ (Default).
 This value needs to be written to register: `000010000`
