@@ -44,7 +44,7 @@ Default value of this register is good for our case, and we won't change it.
 
 
 Next is sampling rate 
-We will use 24MHz clock, and for that we need to set CLKIDIV2 bit. It will set clock for codec to 12MHz.
+We will use 12MHz clock, and for that we need to set to 0 CLKIDIV2 bit.
 This value needs to be written to register: 000001010
 
 ![image](https://user-images.githubusercontent.com/91777560/213542650-cab4f2a8-a59c-4ea8-a03c-b45927b88f68.png)
