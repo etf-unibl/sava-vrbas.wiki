@@ -29,5 +29,10 @@ I2S mode is where the MSB is available on the 2nd rising edge of BCLK following 
 ADCLRC transition.
 ![i2smode](https://user-images.githubusercontent.com/116347913/213934115-156bf43f-8fdf-4420-9a48-dd51df94b454.png)
 
+To prevent any communication problems from arising across the Digital Audio Interface the Audio
+Interface is disabled (tristate with weak 100k pulldown). Once the Audio Interface and the Sampling
+Control has been programmed it is activated by setting the ACTIVE bit under Software Control. 
+
+![Screenshot 2023-01-22 195700](https://user-images.githubusercontent.com/116347913/213934479-0c3ef5e5-75d9-4d5f-ac58-01740b244f50.png)
 
 
