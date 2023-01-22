@@ -5,6 +5,7 @@ WM8731/L may be operated in either one of the 4 offered audio interface modes. T
 * Left justified
 * I2S
 * DSP mode
+
 In this case we will be using I2S, and CODEC is considered as a SLAVE.
 
 ![Screenshot 2023-01-22 192942](https://user-images.githubusercontent.com/116347913/213934144-9abdf5e8-a97d-420f-b684-210b076cb73d.png)
