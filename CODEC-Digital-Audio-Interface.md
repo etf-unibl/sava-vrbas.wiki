@@ -12,7 +12,7 @@ In this case we will be using I2S, and CODEC is considered as a SLAVE.
 <p align="center">
 <img width="914x927" src="https://user-images.githubusercontent.com/116347913/213934144-9abdf5e8-a97d-420f-b684-210b076cb73d.png">
 <br />
-<br />](https://user-images.githubusercontent.com/116347913/213934115-156bf43f-8fdf-4420-9a48-dd51df94b454.png)
+<br />]
 
 <p align="justify">The digital audio interface takes the data from the internal ADC digital filter and places it on the
 ADCDAT output. ADCDAT is the formatted digital audio data stream output from the ADC digital
