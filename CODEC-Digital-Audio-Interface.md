@@ -35,4 +35,11 @@ Control has been programmed it is activated by setting the ACTIVE bit under Soft
 
 ![Screenshot 2023-01-22 195700](https://user-images.githubusercontent.com/116347913/213934479-0c3ef5e5-75d9-4d5f-ac58-01740b244f50.png)
 
+# Reading data from CODEC and writing to CODEC
 
+![za gita novo](https://user-images.githubusercontent.com/116347913/213939530-131bde96-eb3b-4198-a4f9-ce1cc9920940.png)
+
+
+Picture above represents block diagram for I2S communication between CODEC and FPGA. On the left side is RX, where the data from ADC (ADCDAT) is written to shift register and later registered in parallel into two FIFO buffers (depending  whether channel is left or right). Next stage is processing of the signal, which is later on read from buffers, entered into shift register and  then transmitted back to CODEC via TX (DACDAT). 
+
+Following I2S protocol connotation, signals ADCLRC and DACLRC correspond to WS (Word Select) and BCLK to SCK (Serial Clock).
