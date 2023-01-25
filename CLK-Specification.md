@@ -25,8 +25,5 @@ In pin planner we just need to assignment 50 MHz clock pin to clk_i pin.
 
 # Making 12 MHz clock from 50 MHz clock
 
-Steps to make 12 MHz clock from 50 MHz clock:
-1. 50 MHz / 25 = 2 MHz
-2. 2 MHz * 6 = 12 MHz
-
+For making 12 MHz clock form 50 MHz clock we need to use PLL.
 A clock signal of 12 MHz is required for the audio codec.
