@@ -74,6 +74,7 @@ begin
 end architecture;
 ```
 The VUnit functionality is located in the ```vunit_lib``` library and is included with the library and *context statements* in the first two lines. The ```runner_cfg``` generic is used to control the testbench from PR. Note that the generic **must** be named ```runner_cfg``` for the testbench to be recognized by PR (there is an exception which we’ll get to later). Every VUnit testbench has a main controlling process, and it’s labelled ```test_runner ``` in this example. The process starts by setting up VUnit using the ```test_runner_setup``` procedure with ```runner_cfg``` as the second parameter. ```runner``` is a globally defined signal used to synchronize activities internal to VUnit. The process ends with a call to the ```test_runner_cleanup``` procedure which will force the simulation to a stop. *Since the call to ```test_runner_cleanup``` ends the simulation you’ll need to execute your test code before that*. You can put the test code directly between ```test_runner_setup``` and ```test_runner_cleanup``` or you can simply use that region to trigger and wait for test activities performed elsewhere (for example in other processes) or you can mix those strategies. In this case the test code is in the same process and it uses the ```check_equal``` procedure from the [check library](https://vunit.github.io/check/user_guide.html).
+
 We start the testing process by opening a CMD terminal in the test environment by running the following command:
 ``` python run.py```
 
