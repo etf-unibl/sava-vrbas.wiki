@@ -108,7 +108,6 @@ Some of the code lines we're already familiar with from the previous text, but a
   begin
     test_runner_setup(runner, runner_cfg);
 
-      -- Put common test case setup code here
     for i in 0 to 255 loop -- 16 multiplier values
       A_i <= std_logic_vector(to_unsigned(i,8));
       for j in 1 to 255 loop -- 16 multiplicand values
