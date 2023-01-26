@@ -31,6 +31,51 @@ VUnit is invoked by a user-defined project specified in a Python script. At mini
 
 ## Python script
 
-The top level Python script is typically named ```run.py```. This script is the entry point for executing VUnit. The script defines the location for each HDL source file in the project, the library that each source file belongs to, any external (pre-compiled) libraries, and special settings that may be required in order to compile or simulate the project source files. The [VUnit Python interface](https://vunit.github.io/py/ui.html#python-interface) is used to create and manipulate the VUnit project within the ```run.py``` file.
+The top level Python script is typically named ```run.py```. This script is the entry point for executing VUnit. The script defines the location for each HDL source file in the project, the library that each source file belongs to, any external (pre-compiled) libraries, and special settings that may be required in order to compile or simulate the project source files. The [VUnit Python interface](https://vunit.github.io/py/ui.html#python-interface) is used to create and manipulate the VUnit project within the ```run.py``` file. The Python interface also supports running a test bench or test for many different combinations of generic values.
+
+Example ```run.py``` file:
+```
+from vunit import VUnit
+
+# Create VUnit instance by parsing command line arguments
+vu = VUnit.from_argv()
+
+# Create library 'lib'
+lib = vu.add_library("lib")
+
+# Add all files ending in .vhd in current working directory to library
+lib.add_source_files("*.vhd")
+
+# Run vunit function
+vu.main()
+```
+
+## Configuration of VHDL Test Benches
+
+Test benches are written using supporting libraries in [VHDL](https://vunit.github.io/user_guide.html#vhdl-test-benches) and SystemVerilog respectively. A test bench can in itself be a single unnamed test or contain multiple named test cases.
+
+A minimal VUnit testbench looks like this:
+```
+library vunit_lib;
+context vunit_lib.vunit_context;
+
+entity tb_minimal is
+  generic (runner_cfg : string := runner_cfg_default);
+end entity;
+
+architecture tb of tb_minimal is
+begin
+  test_runner : process
+  begin
+    test_runner_setup(runner, runner_cfg);
+    check_equal(to_string(17), "17");
+    test_runner_cleanup(runner);
+  end process;
+end architecture;
+```
+The VUnit functionality is located in the ```vunit_lib``` library and is included with the library and *context statements* in the first two lines. The ```runner_cfg``` generic is used to control the testbench from PR. Note that the generic **must** be named ```runner_cfg``` for the testbench to be recognized by PR (there is an exception which we’ll get to later). Every VUnit testbench has a main controlling process, and it’s labelled ```test_runner ``` in this example. The process starts by setting up VUnit using the ```test_runner_setup``` procedure with ```runner_cfg``` as the second parameter. ```runner``` is a globally defined signal used to synchronize activities internal to VUnit. The process ends with a call to the ```test_runner_cleanup``` procedure which will force the simulation to a stop. *Since the call to ```test_runner_cleanup``` ends the simulation you’ll need to execute your test code before that*.
+
+
+
  
 
