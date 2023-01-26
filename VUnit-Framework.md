@@ -121,11 +121,11 @@ Some of the code lines we're already familiar with from the previous text, but a
     info("Testing for all the values is done.");
     test_runner_cleanup(runner);
 ```
-Results of testing process in the following picture show how test case successfully passed:
+Results of testing process in the following picture show how test case has successfully passed:
 
 <img width="559" alt="Screenshot 2023-01-26 232908" src="https://user-images.githubusercontent.com/116280871/214971284-eaf9a4bb-aaa1-4814-8fde-09e0ed511d71.png">
 
-In order to get visual representation of signals in the previously configured Modelsim simulator, we can use the following  command 
-```python run.py -g```
+In addition to previously configured Modelsim simulator, to get visual representation of signals we can use the following  command 
+```python run.py -g```. It is possible also to add other name arguments, as shown [here](https://vunit.github.io/cli.html).
  
 
