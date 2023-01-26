@@ -3,4 +3,4 @@
 # Installing
 
 <p align="justify"> VUnit supports VHDL (93, 2002, 2008 and 2019), Verilog and (experimentally) SystemVerilog; and it is known to work on GNU/Linux, Windows and Mac OS; on x86, x64, armv7 and aarch64. Full VUnit functionality requires Python (3.6 or higher) and a simulator supported by the VUnit Python test runner. 
-The first step is to [download and install](https://www.python.org/downloads/) Python from their official site. </p>
+The first step is to [download](https://www.python.org/downloads/) and install Python from their official site. </p>
