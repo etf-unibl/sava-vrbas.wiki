@@ -99,7 +99,7 @@ vu.add_library("tb_multipier_lib").add_source_files(SRC_PATH / "test" / "*.vhd")
 # Run vunit function
 vu.main()
 ```
-Some of the code lines we're already familiar with from the previous text, but as we can see in this example there's a folder ```src```, where entity and architecture of circuit are placed and in folder ```test``` testbench written in VUnit. Testbench for this circuit must include an instantiated component by including its library, entity name and mapping of corresponding signals.
+<p align="justify">Some of the code lines we're already familiar with from the previous text, but as we can see in this example there's a folder ```src```, where entity and architecture of circuit are placed and in folder ```test``` testbench written in VUnit. Testbench for this circuit must include an instantiated component by including its library, entity name and mapping of corresponding signals.
 
 <p align="justify"> As the VUnit testbench below demonstrates, there is only one testing case which uses ```check_equal``` procedure , that returns true if the left and right  passed values ​​are equal.
 
