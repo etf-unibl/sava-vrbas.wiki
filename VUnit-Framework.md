@@ -10,7 +10,7 @@ Note:  When installing Python, be sure to check the option for adding a system v
 ```
 ![win_installer](https://user-images.githubusercontent.com/116347913/214848762-b463d477-b50c-46bb-ae0f-b7f6934a0981.png)
 
-After that, it is necessary to set the system variable for used simulator. In the Control Panel find and select *System* and in the Settings window, on the right side, click Advanced system settings. On the Advanced tab, click Environment Variables, then click New to create a new environment variable. Now, add ```VUNIT_MODELSIM_PATH``` and ```VUNIT_SIMULATOR`` environment variables. The described steps are shown in the image below. 
+After that, it is necessary to set the system variable for used simulator. In the Control Panel find and select *System* and in the Settings window, on the right side, click Advanced system settings. On the Advanced tab, click Environment Variables, then click New to create a new environment variable. Now, add ```VUNIT_MODELSIM_PATH``` and ```VUNIT_SIMULATOR```  environment variables. The described steps are shown in the image below. 
 
 ![Screenshot 2023-01-26 144758](https://user-images.githubusercontent.com/116347913/214853393-cf1fb353-f0b6-4ba6-bf18-10d11500f779.png)
 
@@ -81,6 +81,48 @@ We start the testing process by opening a CMD terminal in the test environment b
 
 More informations and examples of VUnit Framework you can find [here](https://vunit.github.io/user_guide.html#).
 
+## Example of working with VUnit
 
+<p align="justify">Following example demonstrates multiplication of two 8-bit numbers. Python code below, in script ```run.py``` is as follows: 
+
+```
+from pathlib import Path
+from vunit import VUnit
+
+# Create VUnit instance by parsing command line arguments
+vu = VUnit.from_argv()
+SRC_PATH = Path(__file__).parent / "src"
+
+vu.add_library("multiplier_lib").add_source_files(SRC_PATH / "*.vhd")
+vu.add_library("tb_multipier_lib").add_source_files(SRC_PATH / "test" / "*.vhd")
+
+# Run vunit function
+vu.main()
+```
+Some of the code lines we're already familiar with from the previous text, but as we can see in this example there's a folder ```src```, where entity and architecture of circuit are placed and in folder ```test``` testbench written in VUnit. Testbench for this circuit must include an instantiated component by including its library, entity name and mapping of corresponding signals.
+
+<p align="justify"> As the VUnit testbench below demonstrates, there is only one testing case which uses ```check_equal``` procedure , that returns true if the left and right  passed values ​​are equal.
+
+```
+  test_runner : process
+  begin
+    test_runner_setup(runner, runner_cfg);
+
+      -- Put common test case setup code here
+    for i in 0 to 255 loop -- 16 multiplier values
+      A_i <= std_logic_vector(to_unsigned(i,8));
+      for j in 1 to 255 loop -- 16 multiplicand values
+        B_i <= std_logic_vector(to_unsigned(j,8));
+        wait for 10 ns;
+        check_equal(RES_o, std_logic_vector(unsigned(A_i)*unsigned(B_i)));
+        wait for 10 ns;
+      end loop;
+    end loop;
+    info("Testing for all the values is done.");
+    test_runner_cleanup(runner);
+```
+
+<p align="justify"> In order to get visual representation of signals in the previously configured Modelsim simulator, we can use the following  command 
+```python run.py -g```
  
 
