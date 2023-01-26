@@ -83,7 +83,7 @@ More informations and examples of VUnit Framework you can find [here](https://vu
 
 ## Example of working with VUnit
 
-<p align="justify">Following example demonstrates multiplication of two 8-bit numbers. Python code below, in script ```run.py``` is as follows: 
+Following example demonstrates multiplication of two 8-bit numbers. Python code below, in script ```run.py``` is as follows: 
 
 ```
 from pathlib import Path
@@ -99,9 +99,9 @@ vu.add_library("tb_multipier_lib").add_source_files(SRC_PATH / "test" / "*.vhd")
 # Run vunit function
 vu.main()
 ```
-<p align="justify">Some of the code lines we're already familiar with from the previous text, but as we can see in this example there's a folder ```src```, where entity and architecture of circuit are placed and in folder ```test``` testbench written in VUnit. Testbench for this circuit must include an instantiated component by including its library, entity name and mapping of corresponding signals.
+Some of the code lines we're already familiar with from the previous text, but as we can see in this example there's a folder ```src```, where entity and architecture of circuit are placed and in folder ```test``` testbench written in VUnit. Testbench for this circuit must include an instantiated component by including its library, entity name and mapping of corresponding signals.
 
-<p align="justify"> As the VUnit testbench below demonstrates, there is only one testing case which uses ```check_equal``` procedure , that returns true if the left and right  passed values ​​are equal.
+ As the part of VUnit testbench below demonstrates, there is only one testing case which uses ```check_equal``` procedure, that returns true if the left and right  passed values ​​are equal.
 
 ```
   test_runner : process
@@ -121,8 +121,11 @@ vu.main()
     info("Testing for all the values is done.");
     test_runner_cleanup(runner);
 ```
+Results of testing process in the following picture show how test case successfully passed:
 
-<p align="justify"> In order to get visual representation of signals in the previously configured Modelsim simulator, we can use the following  command 
+<img width="559" alt="Screenshot 2023-01-26 232908" src="https://user-images.githubusercontent.com/116280871/214971284-eaf9a4bb-aaa1-4814-8fde-09e0ed511d71.png">
+
+In order to get visual representation of signals in the previously configured Modelsim simulator, we can use the following  command 
 ```python run.py -g```
  
 
