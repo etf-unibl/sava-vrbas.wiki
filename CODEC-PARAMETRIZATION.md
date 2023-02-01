@@ -8,7 +8,7 @@ The WM8731/L has one of two slave addresses that are selected by setting the sta
 
 
 # POWER UP SEQUENCE
-1. Set all required bits in the Power Down register (0Ch) to ‘0’; EXCEPT the **OUTPD**
+1. Set all required bits in the Power Down register (06h) to ‘0’; EXCEPT the **OUTPD**
 bit, this should be set to ‘1’ (Default).
 2. Set required values in all other registers except 12h (Active).
 3. Set the ‘Active’ bit in register 12h.
@@ -23,7 +23,7 @@ For example we will setup codec for loop back. Audio data path is shown bellow.
 In this example we need to enable **MIC BOOST**, also set amplification in **SIDETONE** register, field **SIDEATT**. In this field default value is **00**. We will keep that value, it means **-6dB**. After that we need to enable microphone path.
 
 ## SETTING UP ALL REQUIRED BITS
-First we need to set all required bits in the Power Down register (0Ch) to ‘0’; EXCEPT the **OUTPD** bit, this should be set to ‘1’ (Default).
+First we need to set all required bits in the Power Down register (06h) to ‘0’; EXCEPT the **OUTPD** bit, this should be set to ‘1’ (Default).
 This value needs to be written to register: `000010000`
 
 ![image](https://user-images.githubusercontent.com/91777560/213534048-75058976-8d29-4559-b9bf-76b14fd1940d.png)
