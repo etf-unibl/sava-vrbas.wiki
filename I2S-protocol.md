@@ -2,7 +2,7 @@
 
 <p align="justify"> I2S or Inter-IC Sound protocol is a protocol used to transmit digital audio data from one device to another device. This protocol transmits PCM (pulse-code modulated) audio data from one IC to another within an electronic device and it has at least three lines: the bit clock (SCK), the word select (WS) and a data line (SD). Word select is used to specify which of the stereo channel, left or right, the data should be sent to.
 
-# CONFUGURATIONS & HOW I2S WORKS
+# CONFIGURATIONS & HOW I2S WORKS
 ## I2S NETWORK
 
 <br />
